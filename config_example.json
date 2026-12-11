@@ -1,0 +1,64 @@
+{
+  "_comment": "Paths are relative to this file. {root}, {flight}, {prefix} and {band} are filled in by the scripts.",
+  "pix4d_root": "processed_picture",
+  "output_dir": "outputs",
+  "flights": {
+    "batan1": {
+      "date": "20240819",
+      "tile_prefix": "batan1"
+    },
+    "batan2": {
+      "date": "20240828",
+      "tile_prefix": "batan_2"
+    },
+    "batan4": {
+      "date": "20240905",
+      "tile_prefix": "batan_4"
+    }
+  },
+  "bands": [
+    "blue",
+    "green",
+    "red",
+    "red edge",
+    "nir"
+  ],
+  "reflectance_tiles": "{root}/{flight}/4_index/reflectance/tiles/{prefix}_transparent_reflectance_{band}_*.tif",
+  "soil_tiles": "{root}/{flight}/4_index/reflectance/tiles/{prefix}_noalpha_reflectance_{band}_*.tif",
+  "dsm_tiles": "{root}/{flight}/3_dsm_ortho/1_dsm/tiles/{prefix}_dsm_*.tif",
+  "trials": [
+    {
+      "name": "PC",
+      "plot_field": "plot",
+      "beds_per_plot": 1,
+      "polygons": {
+        "batan1": "processed_picture/PC_plot_polygons_batan.geojson",
+        "batan2": "processed_picture/polygons_by_flight/PC_plot_polygons_batan2.geojson",
+        "batan4": "processed_picture/polygons_by_flight/PC_plot_polygons_batan4.geojson"
+      }
+    },
+    {
+      "name": "EYT",
+      "plot_field": "PLOT",
+      "beds_per_plot": 2,
+      "polygons": {
+        "batan1": "processed_picture/EYT_plot_polygons_batan.geojson",
+        "batan2": "processed_picture/polygons_by_flight/EYT_plot_polygons_batan2.geojson",
+        "batan4": "processed_picture/polygons_by_flight/EYT_plot_polygons_batan4.geojson"
+      }
+    }
+  ],
+  "bed_image": {
+    "width_px": 18,
+    "length_px": 32,
+    "pixel_m": 0.032,
+    "bed_gap_m": 0.3
+  },
+  "ground": {
+    "cell_m": 0.5,
+    "soil_ndvi_max": 0.3,
+    "min_soil_fraction": 0.5,
+    "min_soil_pixels": 100,
+    "smooth_cells": 3
+  }
+}
